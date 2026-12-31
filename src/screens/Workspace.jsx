@@ -19,6 +19,7 @@ import {
 import { useClient } from '../context/ClientContext'
 import { useMobileChrome } from '../context/MobileChromeContext'
 import { supabase } from '../lib/supabase'
+import { apiFetch, functionUrl } from '../lib/api'
 
 const RECENT_KEY_PREFIX = 'fundi_recent_'
 const MAX_RECENT = 5
@@ -76,8 +77,8 @@ export default function Workspace() {
     setFoldersLoading(true)
     setFoldersError(null)
     try {
-      const response = await fetch(
-        `/api/files?action=folders&folderId=${encodeURIComponent(client.drive_folder_id ?? '')}`,
+      const response = await apiFetch(
+        `files?action=folders&folderId=${encodeURIComponent(client.drive_folder_id ?? '')}`,
       )
       const data = await response.json()
       if (!response.ok || data?.error) {
@@ -98,8 +99,8 @@ export default function Workspace() {
     setFilesLoading(true)
     setFilesError(null)
     try {
-      const response = await fetch(
-        `/api/files?action=files&folderId=${encodeURIComponent(folderId)}`,
+      const response = await apiFetch(
+        `files?action=files&folderId=${encodeURIComponent(folderId)}`,
       )
       const data = await response.json()
       if (!response.ok || data?.error) {
@@ -380,7 +381,7 @@ function FileCard({ file, isMenuOpen, onToggleMenu, onOpen }) {
               className="absolute right-0 top-full z-10 mt-1 w-44 rounded-lg bg-white p-1 shadow-lg"
             >
               <a
-                href={`/api/image?fileId=${file.id}&download=1&name=${encodeURIComponent(name)}`}
+                href={functionUrl(`image?fileId=${file.id}&download=1&name=${encodeURIComponent(name)}`)}
                 className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs text-fundi-dark hover:bg-fundi-bg"
               >
                 <Download size={12} />
@@ -401,7 +402,7 @@ function FileCard({ file, isMenuOpen, onToggleMenu, onOpen }) {
           </div>
         ) : (
           <img
-            src={`/api/image?fileId=${file.id}`}
+            src={functionUrl(`image?fileId=${file.id}`)}
             alt={name}
             onError={() => setImgError(true)}
             className="h-32 w-full object-cover"
@@ -634,7 +635,7 @@ function Lightbox({ files, index, client, onClose, onNavigate }) {
         `Revision request on ${name}: ${trimmed}` +
         `\n\nView the marked-up image: ${window.location.origin}/review/${insertedReview.id}`
 
-      const ticketResponse = await fetch('/api/ticket', {
+      const ticketResponse = await apiFetch('ticket', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -722,7 +723,7 @@ function Lightbox({ files, index, client, onClose, onNavigate }) {
       >
         <img
           ref={imageRef}
-          src={`/api/image?fileId=${file.id}`}
+          src={functionUrl(`image?fileId=${file.id}`)}
           alt={name}
           onPointerDown={handleImagePointerDown}
           className="max-h-[85vh] max-w-full select-none rounded-lg object-contain"

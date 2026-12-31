@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { getFreshAccessToken } from '../../lib/getFreshAccessToken'
+import { apiFetch, functionUrl } from '../../lib/api'
 
 const PLATFORMS = ['facebook', 'instagram', 'blog']
 const PLATFORM_LABELS = {
@@ -215,7 +216,7 @@ function PostForm({ client, platform, editingPost, onClose, onSaved }) {
             fields: { ...fields, status: 'scheduled' },
           }
 
-      const response = await fetch('/api/admin-schedule-write', {
+      const response = await fetch(functionUrl('admin-schedule-write'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -444,8 +445,8 @@ export default function AdminSchedule() {
     setError(null)
 
     try {
-      const response = await fetch(
-        `/api/schedule?action=schedule&sheetId=${encodeURIComponent(selectedClient.schedule_sheet_id)}&tab=${encodeURIComponent(platform)}`,
+      const response = await apiFetch(
+        `schedule?action=schedule&sheetId=${encodeURIComponent(selectedClient.schedule_sheet_id)}&tab=${encodeURIComponent(platform)}`,
       )
       const data = await response.json()
 
@@ -505,7 +506,7 @@ export default function AdminSchedule() {
         throw new Error('Your session could not be verified. Please try again.')
       }
 
-      const response = await fetch('/api/admin-schedule-write', {
+      const response = await fetch(functionUrl('admin-schedule-write'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

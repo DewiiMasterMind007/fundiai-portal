@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { BOTS, BOT_IDS } from '../../lib/bots'
+import { functionUrl } from '../../lib/api'
 
 const BOT_CHECKBOX_LABELS = {
   poppie: 'Poppie (Social Media)',
@@ -194,7 +195,7 @@ export default function AdminNewClient() {
     let provisionData
     try {
       provisionData = await authedFetch(
-        '/api/admin-provision',
+        functionUrl('admin-provision'),
         { business_name: form.businessName },
         token,
       )
@@ -253,7 +254,7 @@ export default function AdminNewClient() {
     // Step 4 — invite email.
     markStep('invite', 'active')
     try {
-      await authedFetch('/api/admin-invite', { email: form.email }, token)
+      await authedFetch(functionUrl('admin-invite'), { email: form.email }, token)
       markStep('invite', 'success')
     } catch (err) {
       markStep('invite', 'error', err.message)

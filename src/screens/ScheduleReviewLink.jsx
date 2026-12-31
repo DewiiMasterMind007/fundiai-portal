@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { format, parseISO } from 'date-fns'
+import { functionUrl } from '../lib/api'
 
 const PLATFORM_LABELS = {
   facebook: 'Facebook',
@@ -22,7 +23,7 @@ export default function ScheduleReviewLink() {
       setError(null)
       try {
         const response = await fetch(
-          `/api/schedule-review?id=${encodeURIComponent(reviewId)}`,
+          functionUrl(`schedule-review?id=${encodeURIComponent(reviewId)}`),
         )
         const data = await response.json()
         if (cancelled) return

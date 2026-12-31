@@ -29,6 +29,7 @@ import { useClient } from '../context/ClientContext'
 import { useMobileChrome } from '../context/MobileChromeContext'
 import { supabase } from '../lib/supabase'
 import ErrorBoundary from '../components/ErrorBoundary'
+import { apiFetch } from '../lib/api'
 
 const BELOW_MD_QUERY = '(max-width: 767px)'
 
@@ -244,8 +245,8 @@ function ScheduleContent() {
     try {
       const results = await Promise.all(
         PLATFORMS.map(async (platform) => {
-          const response = await fetch(
-            `/api/schedule?action=schedule&sheetId=${encodeURIComponent(client.schedule_sheet_id)}&tab=${encodeURIComponent(platform)}`,
+          const response = await apiFetch(
+            `schedule?action=schedule&sheetId=${encodeURIComponent(client.schedule_sheet_id)}&tab=${encodeURIComponent(platform)}`,
           )
           const data = await response.json()
           return { platform, response, data }
@@ -668,7 +669,7 @@ function PostModal({ post, platform, client, onClose, onApproved }) {
   }
 
   async function postTicket(summary) {
-    const ticketResponse = await fetch('/api/ticket', {
+    const ticketResponse = await apiFetch('ticket', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -694,8 +695,8 @@ function PostModal({ post, platform, client, onClose, onApproved }) {
     setApproving(true)
     setApproveError(null)
     try {
-      const response = await fetch(
-        `/api/schedule?action=approve&sheetId=${encodeURIComponent(client.schedule_sheet_id)}&tab=${encodeURIComponent(platform)}&row=${encodeURIComponent(post.rowNumber)}`,
+      const response = await apiFetch(
+        `schedule?action=approve&sheetId=${encodeURIComponent(client.schedule_sheet_id)}&tab=${encodeURIComponent(platform)}&row=${encodeURIComponent(post.rowNumber)}`,
       )
       const data = await response.json()
 

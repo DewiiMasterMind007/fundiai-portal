@@ -11,6 +11,7 @@ import { BOTS } from '../lib/bots'
 import { ASSISTANT_MARKDOWN_CLASSES } from '../lib/markdownBubble'
 import AgentCard from '../components/AgentCard'
 import TypewriterText from '../components/TypewriterText'
+import { apiFetch } from '../lib/api'
 
 const TICKET_MARKER = '[FIRE_TICKET]'
 
@@ -174,7 +175,7 @@ export default function Chat() {
   }
 
   async function callChatApi(apiMessages) {
-    const response = await fetch('/api/chat', {
+    const response = await apiFetch('chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -198,7 +199,7 @@ export default function Chat() {
 
   async function fireTicket(sessionId, ticketSummary) {
     try {
-      const ticketResponse = await fetch('/api/ticket', {
+      const ticketResponse = await apiFetch('ticket', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

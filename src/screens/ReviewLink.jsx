@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { format } from 'date-fns'
+import { functionUrl } from '../lib/api'
 
 export default function ReviewLink() {
   const { reviewId } = useParams()
@@ -16,7 +17,7 @@ export default function ReviewLink() {
       setError(null)
       try {
         const response = await fetch(
-          `/api/review?id=${encodeURIComponent(reviewId)}`,
+          functionUrl(`review?id=${encodeURIComponent(reviewId)}`),
         )
         const data = await response.json()
         if (cancelled) return
@@ -94,7 +95,7 @@ function ReviewContent({ review }) {
 
       <div className="relative inline-block max-w-full">
         <img
-          src={`/api/image?fileId=${review.file_id}`}
+          src={functionUrl(`image?fileId=${review.file_id}`)}
           alt={review.file_name}
           className="max-h-[70vh] max-w-full rounded-lg object-contain"
         />

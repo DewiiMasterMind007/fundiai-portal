@@ -1,0 +1,40 @@
+project_id = "fundiai-portal"
+
+# The functions check the caller themselves (see functions/_shared/auth.ts), so
+# the gateway's JWT check is off: <img> tags and share links send no token.
+
+[functions.admin-invite]
+verify_jwt = false
+
+[functions.admin-notify]
+verify_jwt = false
+
+[functions.admin-provision]
+verify_jwt = false
+
+[functions.admin-schedule-write]
+verify_jwt = false
+
+[functions.chat]
+verify_jwt = false
+
+[functions.files]
+verify_jwt = false
+
+[functions.fundifile]
+verify_jwt = false
+
+[functions.image]
+verify_jwt = false
+
+[functions.review]
+verify_jwt = false
+
+[functions.schedule-review]
+verify_jwt = false
+
+[functions.schedule]
+verify_jwt = false
+
+[functions.ticket]
+verify_jwt = false

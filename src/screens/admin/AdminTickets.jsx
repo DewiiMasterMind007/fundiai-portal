@@ -4,6 +4,7 @@ import { formatDistanceToNowStrict } from 'date-fns'
 import { supabase } from '../../lib/supabase'
 import { BOTS } from '../../lib/bots'
 import { TICKET_STATUSES } from '../../lib/ticketStatus'
+import { functionUrl } from '../../lib/api'
 
 const STATUS_FILTERS = [
   { id: 'all', label: 'All' },
@@ -268,7 +269,7 @@ export default function AdminTickets() {
       const { data: sessionData } = await supabase.auth.getSession()
       const token = sessionData?.session?.access_token
 
-      const emailResponse = await fetch('/api/admin-notify', {
+      const emailResponse = await fetch(functionUrl('admin-notify'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

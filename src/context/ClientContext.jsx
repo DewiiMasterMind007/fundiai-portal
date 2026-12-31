@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { SETTING_PASSWORD_FLAG_KEY } from '../lib/authRecovery'
+import { apiFetch } from '../lib/api'
 
 const ClientContext = createContext(undefined)
 
@@ -74,7 +75,8 @@ export function ClientProvider({ children }) {
 
         if (clientRow.fundi_file_url) {
           try {
-            const response = await fetch('/api/fundifile', {
+            const response = await apiFetch('fundifile', {
+              token: activeSession.access_token,
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ url: clientRow.fundi_file_url }),
